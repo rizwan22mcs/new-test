@@ -1,0 +1,12 @@
+# List data
+data = [58, 100, 200, 400, 55, 55, 636]
+
+# Open file in write mode
+with open("new data.txt", "w") as file:
+    for item in data:
+        file.write(str(item) + "\n")   # write each item on a new line
+
+print("Data has been stored in data.txt")
+
+
+

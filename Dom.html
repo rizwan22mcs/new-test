@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=2.0">
+    <title>Dynamic Input</title>
+</head>
+<body>
+    <div id="container"></div>
+
+    <script>
+        let username = document.createElement('input');
+        username.type = "password";
+        username.placeholder = "password";
+        username.id = "username";
+        username.value = "";
+        username.required = true;
+
+        let container = document.getElementById('container');
+        container.append(username);
+    </script>
+</body>
+</html>

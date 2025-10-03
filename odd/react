@@ -1,0 +1,278 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Check,
+  FlaskConical,
+  ShieldCheck,
+  Factory,
+  Truck,
+  Leaf,
+  Sparkles,
+  Phone,
+  Mail,
+  MapPin,
+  ArrowRight,
+  Menu,
+  Bell,
+} from "lucide-react";
+
+function LogoText({ className = "" }) {
+  return (
+    <span className={`font-bold text-xl text-green-900 ${className}`}>
+      Custom Liquid Solutions
+    </span>
+  );
+}
+
+const features = [
+  { icon: <FlaskConical className="h-6 w-6" />, title: "Custom Formulations", text: "From concept to production. We engineer liquids to your exact spec—including viscosity, pH, color, and compliance." },
+  { icon: <ShieldCheck className="h-6 w-6" />, title: "QA & Compliance", text: "ISO-aligned SOPs, retained samples, C of A / SDS support, lot traceability, and on-spec documentation." },
+  { icon: <Factory className="h-6 w-6" />, title: "Scale & Speed", text: "Pilot runs to full-scale batches with turnkey filling, labeling, kitting, and palletization." },
+  { icon: <Truck className="h-6 w-6" />, title: "Flexible Logistics", text: "Totes, drums, pails, bottles—domestic and international freight with export documents handled." },
+];
+
+const industries = [
+  { name: "Agriculture", desc: "Nutrients, adjuvants, wetting agents", icon: <Leaf className="h-5 w-5" /> },
+  { name: "Industrial", desc: "Cleaners, inhibitors, coolants", icon: <Factory className="h-5 w-5" /> },
+  { name: "Consumer", desc: "Household & auto care liquids", icon: <Sparkles className="h-5 w-5" /> },
+  { name: "Life Science", desc: "Buffers, reagents, media", icon: <FlaskConical className="h-5 w-5" /> },
+];
+
+const steps = [
+  { step: 1, title: "Discovery", text: "Share targets, constraints, and certifications. We'll sign MNDA if needed." },
+  { step: 2, title: "Formulation", text: "Lab workup, sample approvals, and stability testing with rapid iteration." },
+  { step: 3, title: "Pilot & Scale", text: "Pilot lots, process validation, and production-ready documentation." },
+  { step: 4, title: "Manufacture & Fulfill", text: "On-spec batches, packaging, labeling, and global logistics." },
+  { step: 5, title: "RealTime Notifications", text: "You will have real-time notifications of your order until it reaches your destination." },
+];
+
+export default function CustomLiquidSolutions() {
+  return (
+    <div className="min-h-screen bg-white text-slate-900">
+      {/* Top bar */}
+      <div className="w-full bg-gradient-to-r from-green-900 via-green-700 to-yellow-600 text-white text-sm">
+        <div className="mx-auto max-w-7xl px-4 py-2 flex items-center justify-between gap-4">
+          <LogoText />
+          <div className="hidden md:flex items-center gap-6 opacity-90">
+            <div className="flex items-center gap-2"><Phone className="h-4 w-4" /><span>(800) 000-0000</span></div>
+            <div className="flex items-center gap-2"><Mail className="h-4 w-4" /><span>info@customliquidsolutions.com</span></div>
+          </div>
+        </div>
+      </div>
+
+      {/* Header / Nav */}
+      <header className="sticky top-0 z-40 border-b bg-white/80 backdrop-blur">
+        <div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
+          <LogoText />
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#solutions" className="hover:text-green-800">Solutions</a>
+            <a href="#industries" className="hover:text-green-800">Industries</a>
+            <a href="#process" className="hover:text-green-800">Process</a>
+            <a href="#quality" className="hover:text-green-800">Quality</a>
+            <a href="#contact" className="hover:text-green-800">Contact</a>
+          </nav>
+          <div className="flex items-center gap-2">
+            <Button className="hidden md:inline-flex bg-green-800 hover:bg-green-900" size="sm">Get a Quote</Button>
+            <Button variant="secondary" size="icon" className="md:hidden"><Menu className="h-5 w-5" /></Button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="mx-auto max-w-7xl px-4 py-20 grid lg:grid-cols-2 gap-12 items-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-medium text-green-900">
+              <Sparkles className="h-3.5 w-3.5" />
+              Custom Liquid Manufacturing
+            </span>
+            <h1 className="mt-4 text-4xl font-bold md:text-5xl">
+              Formulate. Manufacture. <span className="text-yellow-600">Scale.</span>
+            </h1>
+            <p className="mt-4 text-slate-600">We design and produce private-label liquid products—from lab samples to full-scale batches—with rigorous quality, flexible packaging, and reliable global logistics.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button size="lg" className="bg-green-800 hover:bg-green-900">Start Your Project</Button>
+              <Button size="lg" variant="outline" className="border-green-800 text-green-800 hover:bg-green-50">Download Capabilities</Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Solutions */}
+      <section id="solutions" className="mx-auto max-w-7xl px-4 py-16">
+        <div className="grid lg:grid-cols-3 gap-6">
+          {features.map((f) => (
+            <Card key={f.title}>
+              <CardHeader>
+                <div className="mb-2 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-green-800">{f.icon}</div>
+                <CardTitle>{f.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="pt-0 text-slate-600">{f.text}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Industries */}
+      <section id="industries" className="bg-slate-50">
+        <div className="mx-auto max-w-7xl px-4 py-16">
+          <h2 className="text-2xl font-semibold mb-8">Industries We Serve</h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {industries.map((i) => (
+              <Card key={i.name}>
+                <CardHeader>
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-800">{i.icon}</div>
+                  <CardTitle className="text-base">{i.name}</CardTitle>
+                </CardHeader>
+                <CardContent className="pt-0 text-slate-600 text-sm">{i.desc}</CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section id="process" className="mx-auto max-w-7xl px-4 py-16">
+        <h2 className="text-2xl font-semibold mb-8">Our Proven Process</h2>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+          {steps.map((s) => (
+            <Card key={s.step}>
+              <CardHeader>
+                <div className="text-xs text-slate-500">Step {s.step}</div>
+                <CardTitle className="text-base">{s.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="pt-0 text-slate-600 text-sm">{s.text}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Quality */}
+      <section id="quality" className="bg-gradient-to-br from-slate-50 to-white py-16 px-4">
+        <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <h2 className="text-2xl font-semibold">Quality that Scales</h2>
+            <p className="mt-3 text-slate-600">Our quality system aligns to ISO 9001 principles with documented SOPs, retained samples, and release-to-ship controls. Every lot ships with documentation support, and we maintain full traceability from raw materials to finished goods.</p>
+            <ul className="mt-6 space-y-3 text-slate-700">
+              {["COA / SDS support", "Retained samples", "Lot traceability", "Supplier qualification", "Stability & compatibility testing"].map((t) => (
+                <li key={t} className="flex items-start gap-3"><Check className="mt-0.5 h-5 w-5 text-green-800" />{t}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {["ISO-aligned", "cGMP aware", "REACH aware", "Hazmat trained"].map((badge) => (
+              <div key={badge} className="rounded-2xl border bg-white p-6 shadow-sm">
+                <div className="text-sm font-semibold">{badge}</div>
+                <div className="mt-1 text-xs text-slate-500">Documentation available upon request.</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="mx-auto max-w-7xl px-4 py-16">
+        <div className="grid lg:grid-cols-2 gap-10">
+          <div>
+            <h2 className="text-2xl font-semibold">Let’s build your liquid product</h2>
+            <p className="mt-2 text-slate-600">Tell us about your targets, packaging, and volumes. We’ll follow up within one business day.</p>
+            <div className="mt-6 space-y-3 text-sm">
+              <div className="flex items-center gap-2"><Phone className="h-4 w-4" /><span>(800) 000-0000</span></div>
+              <div className="flex items-center gap-2"><Mail className="h-4 w-4" /><span>info@customliquidsolutions.com</span></div>
+              <div className="flex items-center gap-2"><MapPin className="h-4 w-4" /><span>534 CR 529 A, Lake Panasoffkee, FL 33538</span></div>
+            </div>
+          </div>
+          <Card className="shadow-sm">
+            <CardHeader>
+              <CardTitle>Project Brief</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form className="grid gap-4">
+                <div className="grid gap-2">
+                  <label className="text-sm font-medium">Name</label>
+                  <Input placeholder="Your name" required />
+                </div>
+                <div className="grid gap-2">
+                  <label className="text-sm font-medium">Email</label>
+                  <Input type="email" placeholder="you@company.com" required />
+                </div>
+                <div className="grid gap-2">
+                  <label className="text-sm font-medium">Company</label>
+                  <Input placeholder="Company or brand" />
+                </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="grid gap-2">
+                    <label className="text-sm font-medium">Estimated Volume</label>
+                    <Input placeholder="e.g., 2,000 gal/mo" />
+                  </div>
+                  <div className="grid gap-2">
+                    <label className="text-sm font-medium">Packaging</label>
+                    <Input placeholder="Totes, drums, pails, bottles…" />
+                  </div>
+                </div>
+                <div className="grid gap-2">
+                  <label className="text-sm font-medium">What are you building?</label>
+                  <Textarea placeholder="Briefly describe your product, targets, constraints, and timeline." rows={5} />
+                </div>
+                <div className="flex items-center justify-between">
+                  <div className="text-xs text-slate-500">By submitting, you agree to our privacy policy.</div>
+                  <Button type="submit">Send Request <ArrowRight className="ml-1 h-4 w-4" /></Button>
+                </div>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <LogoText />
+            <p className="mt-3 text-sm text-slate-600">Private‑label liquid manufacturing for regulated and performance‑critical markets.</p>
+          </div>
+          <div>
+            <div className="text-sm font-semibold">Solutions</div>
+            <ul className="mt-3 space-y-2 text-sm text-slate-600">
+              <li>Formulation</li>
+              <li>Toll Manufacturing</li>
+              <li>Filling & Packaging</li>
+              <li>Logistics</li>
+            </ul>
+          </div>
+          <div>
+            <div className="text-sm font-semibold">Company</div>
+            <ul className="mt-3 space-y-2 text-sm text-slate-600">
+              <li>About</li>
+              <li>Quality</li>
+              <li>Careers</li>
+              <li>Contact</li>
+            </ul>
+          </div>
+          <div>
+            <div className="text-sm font-semibold">Get in touch</div>
+            <ul className="mt-3 space-y-2 text-sm text-slate-600">
+              <li className="flex items-center gap-2"><Phone className="h-4 w-4" />(800) 000-0000</li>
+              <li className="flex items-center gap-2"><Mail className="h-4 w-4" />info@customliquidsolutions.com</li>
+              <li className="flex items-center gap-2"><MapPin className="h-4 w-4" />534 CR 529 A, Lake Panasoffkee, FL 33538</li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t">
+          <div className="mx-auto max-w-7xl px-4 py-6 text-xs text-slate-500 flex items-center justify-between">
+            <span>© {new Date().getFullYear()} Custom Liquid Solutions. All rights reserved.</span>
+            <div className="flex items-center gap-4">
+              <a href="https://www.customliquidsolutions.com" className="hover:text-slate-700">Website</a>
+              <a href="#" className="hover:text-slate-700">Privacy</a>
+              <a href="#" className="hover:text-slate-700">Terms</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

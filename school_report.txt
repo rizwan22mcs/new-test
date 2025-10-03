@@ -1,0 +1,37 @@
+---- School Information ----
+School Name: Greenwood High School
+Location: New York
+
+---- Class Statistics ----
+
+Class: 9th
+  Highest Marks: 440
+  Lowest Marks: 426
+  Average Marks: 433.50
+  Pass Students: 6
+  Fail Students: 0
+
+Class: 10th
+  Highest Marks: 425
+  Lowest Marks: 421
+  Average Marks: 422.80
+  Pass Students: 5
+  Fail Students: 0
+
+Class: 8th
+  Highest Marks: 429
+  Lowest Marks: 420
+  Average Marks: 422.40
+  Pass Students: 5
+  Fail Students: 0
+
+Class: 7th
+  Highest Marks: 426
+  Lowest Marks: 418
+  Average Marks: 423.25
+  Pass Students: 4
+  Fail Students: 0
+
+---- Overall Result ----
+Total Pass: 20
+Total Fail: 0

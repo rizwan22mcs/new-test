@@ -1,0 +1,114 @@
+<!DOCTYPE table.html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table Example</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 40%;
+      margin: 10px auto;
+    }
+    th, td {
+      border: 2px dotted black;
+      padding: 10px;
+      text-align: left; 
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align: center;">Student Information</h1>
+
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Father Name</th>
+      <th>Address</th>
+      <th>Contact Number</th>
+    </tr>
+    <tr>
+      <td>Ali</td>
+      <td>Ahmed</td>
+      <td>Lahore, Pakistan</td>
+      <td>0300-1234567</td>
+    </tr>
+    <tr>
+      <td>Sara</td>
+      <td>Hassan</td>
+      <td>Karachi, Pakistan</td>
+      <td>0312-9876543</td>
+    </tr>
+    <tr>
+      <td>Waqas</td>
+      <td>Malik</td>
+      <td>Faislabad, Pakistan</td>
+      <td>0300-5555658</td>
+  </table>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Two Numbers</title>
+</head>
+<body>
+  <div id="container">
+    <input type="number" id="firstNumber" placeholder="Enter first number"><br><br>
+    <input type="number" id="secondNumber" placeholder="Enter second number"><br><br>
+    <button id="btn">Add Numbers</button><br><br>
+    <h3 id="ans">Result will appear here</h3>
+  </div>
+
+  <script>
+    let btn = document.getElementById("btn");
+    let container = document.getElementById("container");
+
+    btn.addEventListener("click", () => {
+      let firstNumber = document.getElementById("firstNumber").value;
+      let secondNumber = document.getElementById("secondNumber").value;
+      let ans = document.getElementById("ans");
+
+      let c = Number(firstNumber) + Number(secondNumber);
+      ans.innerText = "Result: " + c;
+    });
+
+    // Dynamically create another button
+    let btn3 = document.createElement("button");
+    btn3.innerText = "3rd Button";
+    container.append(btn3);
+  </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=2.0">
+    <title>Dynamic Input</title>
+</head>
+<body>
+    <div id="container"></div>
+
+    <script>
+        let username = document.createElement('input');
+        username.type = "password";
+        username.placeholder = "password";
+        username.id = "username";
+        username.value = "";
+        username.required = true;
+
+        let container = document.getElementById('container');
+        container.append(username);
+    </script>
+</body>
+</html>
